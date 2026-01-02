@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:state_management_class_hw/provider/cart_provider.dart';
+import 'package:state_management_class_hw/provider/user_provider.dart';
 import '../../models/app_user.dart';
 import '../../services/menu_service.dart';
 import '../../components/menu_item_card.dart';
 
 class CustomerMenuPage extends StatelessWidget {
-  final AppUser user;
-  CustomerMenuPage({super.key, required this.user});
+  CustomerMenuPage({super.key});
 
   final _menuService = MenuService();
 
@@ -15,6 +17,9 @@ class CustomerMenuPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppUser user = context.read<UserProvider>().getUser()!;
+    final cartProvider = context.read<CartProvider>();
+
     return FutureBuilder(
       future: _menuService.getMenu(),
       builder: (context, snapshot) {
@@ -31,7 +36,8 @@ class CustomerMenuPage extends StatelessWidget {
               trailing: FilledButton(
                 onPressed: () {
                   // TODO(HW): 加入購物車（Cart state）— Provider/BLoC
-                  _todo(context, 'AddToCart(${item.name})');
+                  cartProvider.addItem(item);
+                  // _todo(context, 'AddToCart(${item.name})');
                 },
                 child: const Text('Add'),
               ),

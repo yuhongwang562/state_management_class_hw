@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:state_management_class_hw/provider/cart_provider.dart';
+import '../../provider/user_provider.dart';
 import '../../models/app_user.dart';
 import '../login_page.dart';
 import 'menu_page.dart';
@@ -6,8 +9,7 @@ import 'cart_page.dart';
 import 'my_orders_page.dart';
 
 class CustomerHomePage extends StatefulWidget {
-  final AppUser user;
-  const CustomerHomePage({super.key, required this.user});
+  const CustomerHomePage({super.key});
 
   @override
   State<CustomerHomePage> createState() => _CustomerHomePageState();
@@ -18,18 +20,19 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final AppUser user = context.read<UserProvider>().getUser()!;
     final pages = [
-      CustomerMenuPage(user: widget.user),
-      CustomerCartPage(user: widget.user),
-      CustomerMyOrdersPage(user: widget.user),
+      CustomerMenuPage(),
+      CustomerCartPage(),
+      CustomerMyOrdersPage(),
     ];
 
     // TODO(HW): cart badge 數量應從「購物車狀態」而來
-    final cartCount = 0;
+    int cartCount = context.watch<CartProvider>().getCartCount();
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Customer • ${widget.user.displayName}'),
+        title: Text('Customer • ${user.displayName}'),
         actions: [
           Stack(
             alignment: Alignment.center,
@@ -54,6 +57,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
             icon: const Icon(Icons.logout),
             onPressed: () {
               // TODO(HW): logout 應該清除登入狀態
+              context.read<UserProvider>().setUser(null);
               Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const LoginPage()));
             },
           ),

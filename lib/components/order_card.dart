@@ -21,22 +21,28 @@ class OrderCard extends StatelessWidget {
         .join('\n');
 
     return Card(
-      child: ListTile(
-        title: Text('Order #${order.id}  •  \$${order.total}'),
-        subtitle: Text(
-          '${showCustomer ? "Customer: ${order.customerUsername}\n" : ""}'
-              'Time: ${order.createdAt}\n'
-              '$linesText',
-        ),
-        isThreeLine: true,
-        trailing: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            StatusChip(status: order.status),
-            if (trailing != null) const SizedBox(height: 8),
-            if (trailing != null) trailing!,
-          ],
-        ),
+      child: Column(
+        children: [
+          ListTile(
+            title: Text('Order #${order.id}  •  \$${order.total}'),
+            subtitle: Text(
+              '${showCustomer ? "Customer: ${order.customerUsername}\n" : ""}'
+                  'Time: ${order.createdAt}\n'
+                  '$linesText',
+            ),
+            isThreeLine: true,
+            trailing: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                StatusChip(status: order.status),
+                // if (trailing != null) const SizedBox(height: 5),
+
+              ],
+            ),
+          ),
+          if (trailing != null) trailing!,
+        ],
       ),
     );
   }

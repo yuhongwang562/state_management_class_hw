@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:state_management_class_hw/provider/cart_provider.dart';
+import 'package:state_management_class_hw/provider/order_provider.dart';
+import 'package:state_management_class_hw/provider/user_provider.dart';
+
 import '../models/app_user.dart';
 import '../services/auth_service.dart';
 import 'customer/customer_home_page.dart';
@@ -31,9 +36,11 @@ class _LoginPageState extends State<LoginPage> {
 
       // TODO(HW): 這裡應該改成「設定登入狀態」(Provider/BLoC)
       if (user.role == UserRole.customer) {
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => CustomerHomePage(user: user)));
+        context.read<UserProvider>().setUser(user);
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => CustomerHomePage()),);
       } else {
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => StoreHomePage(user: user)));
+        context.read<UserProvider>().setUser(user);
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => StoreHomePage()),);
       }
     } catch (e) {
       setState(() => _error = e.toString());
